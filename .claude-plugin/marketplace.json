@@ -1,0 +1,19 @@
+{
+  "name": "promptrules",
+  "owner": {
+    "name": "Jeff"
+  },
+  "metadata": {
+    "description": "提示词转化器(Vibe Prompt Translator)——Vibe Coding 规则体系管家",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "promptrules",
+      "source": "./",
+      "description": "用大白话说出你想让 AI 编程工具遵守的要求,自动整理成放对位置、互不冲突的项目规则(CLAUDE.md / AGENTS.md),确认后直接写入你的项目。零门槛:说人话、智能默认、解释藏起来。",
+      "category": "productivity",
+      "tags": ["vibe-coding", "claude-md", "agents-md", "rules", "chinese"]
+    }
+  ]
+}
