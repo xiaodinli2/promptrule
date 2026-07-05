@@ -1,7 +1,7 @@
 {
   "name": "promptrules",
   "description": "提示词转化器(Vibe Prompt Translator)——Vibe Coding 规则体系管家。用大白话说出你的要求,自动整理成放对位置、互不冲突的项目规则(CLAUDE.md / AGENTS.md),确认后直接写入你的项目。",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": {
     "name": "Jeff"
   },
