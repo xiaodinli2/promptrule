@@ -15,18 +15,18 @@ n=0
 while IFS= read -r f; do
   grep -q "由 /promptrules" "$f" 2>/dev/null || continue
   n=$((n+1))
-  gen=$(grep -o '由 /promptrules [生追][成加]于[^。>]*' "$f" | head -1)
+  gen=$(grep -oE '由 /promptrules (生成|追加)于[^。>]*' "$f" | head -1 | sed 's/ *-*$//')
   cnt=$(grep -c '^- ' "$f")
   mt=$(stat -c %y "$f" 2>/dev/null || stat -f %Sm "$f" 2>/dev/null)
   echo "📄 $f"
-  echo "   $gen ｜ ${cnt} 条规则 ｜ 最后改动 ${mt%%.*}"
+  echo "   $gen ｜ 文件内 ${cnt} 条列表项 ｜ 最后改动 ${mt%%.*}"
 done < <(find "$ROOT" \( -name CLAUDE.md -o -name AGENTS.md \) -not -path "*/node_modules/*" -not -path "*/.git/*" 2>/dev/null)
 echo "—— 共 $n 个规则文件出自 /promptrules ——"
 ```
 
 ## 汇报（整理成中文给用户）
-1. 一句话总览：共几个规则文件出自 /promptrules、合计多少条规则。
-2. 逐项列出：文件路径、生成/追加日期、规则条数、最后改动时间。
+1. 一句话总览：共几个规则文件出自 /promptrules、各文件列表项数。
+2. 逐项列出：文件路径、生成/追加日期、文件内列表项数、最后改动时间。**如实说明口径**：列表项数是整个文件的 `- ` 行数，若 /promptrules 是往你已有的文件里追加的，这个数字包含你原有的内容——看趋势变化，别当精确的"生成规则数"。
 3. 若某文件"最后改动"明显晚于"生成日期"，提示一句："这份被改过——留意是你又加了规则（更深采用），还是把规则推翻了（要警惕）。"
 4. 一个都没有时，如实说"这个项目还没有用 /promptrules 生成过规则"。
 
