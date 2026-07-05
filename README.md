@@ -16,10 +16,10 @@
 
 ## 安装
 
-在 Claude Code 里执行（把 `<仓库地址>` 换成本仓库的 GitHub 地址）：
+在 Claude Code 里执行：
 
 ```
-/plugin marketplace add <仓库地址>
+/plugin marketplace add xiaodinli2/promptrule
 /plugin install promptrules@promptrules
 ```
 
